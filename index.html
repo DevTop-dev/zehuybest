@@ -3,809 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zehuy | Instagram Generátor & Booster</title>
+    <title>Zehuy.bid - Automata</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-
-        body {
-            background: #0a0a0a;
-            color: #f0f0f0;
-            min-height: 100vh;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            padding: 20px 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #2a2a4a;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 800;
-            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-        }
-
-        .logo span { font-weight: 300; }
-
-        .nav-tabs { display: flex; gap: 10px; }
-
-        .tab-btn {
-            padding: 10px 24px;
-            border: 1px solid #333;
-            background: transparent;
-            color: #aaa;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            transition: all .3s;
-        }
-
-        .tab-btn:hover { border-color: #bc1888; color: #fff; }
-        .tab-btn.active {
-            background: linear-gradient(45deg, #dc2743, #bc1888);
-            color: #fff;
-            border-color: transparent;
-        }
-
-        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
-
-        .section { display: none; animation: fadeIn .4s ease; }
-        .section.active { display: block; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-        .card {
-            background: #141422;
-            border: 1px solid #262640;
-            border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 24px;
-        }
-
-        .card h2 {
-            font-size: 20px;
-            margin-bottom: 20px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .card h2 .icon { font-size: 24px; }
-
-        .form-group { margin-bottom: 18px; }
-
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            color: #999;
-            margin-bottom: 6px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: .5px;
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 12px 16px;
-            background: #0d0d1a;
-            border: 1px solid #2a2a45;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 15px;
-            outline: none;
-            transition: border .3s;
-        }
-
-        .form-group input:focus, .form-group select:focus {
-            border-color: #bc1888;
-            box-shadow: 0 0 0 3px rgba(188, 24, 136, .15);
-        }
-
-        .input-hint { font-size: 12px; color: #666; margin-top: 4px; }
-        .input-error { font-size: 12px; color: #ff4757; margin-top: 4px; display: none; }
-
-        .btn-primary {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
-            border: none;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform .2s, box-shadow .2s;
-            margin-top: 10px;
-        }
-
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(188, 24, 136, .4); }
-        .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-
-        .btn-secondary {
-            padding: 10px 20px;
-            background: #1e1e35;
-            border: 1px solid #333;
-            border-radius: 8px;
-            color: #ccc;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all .3s;
-        }
-
-        .btn-secondary:hover { border-color: #bc1888; color: #fff; }
-
-        .generated-result {
-            background: #0d0d1a;
-            border: 1px solid #bc1888;
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 20px;
-            display: none;
-        }
-
-        .generated-result.show { display: block; animation: fadeIn .4s; }
-
-        .result-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #1e1e35;
-        }
-
-        .result-row:last-child { border-bottom: none; }
-        .result-label { color: #888; font-size: 13px; }
-        .result-value { color: #fff; font-weight: 600; font-family: monospace; }
-        .result-value.code { color: #f09433; }
-
-        .status-log {
-            background: #0a0a14;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
-            font-family: monospace;
-            font-size: 12px;
-            max-height: 200px;
-            overflow-y: auto;
-            border: 1px solid #1e1e35;
-        }
-
-        .status-log div { padding: 3px 0; color: #888; }
-        .status-log .success { color: #2ed573; }
-        .status-log .error { color: #ff4757; }
-        .status-log .info { color: #7d7dff; }
-
-        .accounts-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-
-        .account-card {
-            background: #0d0d1a;
-            border: 1px solid #262640;
-            border-radius: 12px;
-            padding: 18px;
-            transition: border .3s;
-        }
-
-        .account-card:hover { border-color: #bc1888; }
-
-        .account-card .username {
-            font-weight: 700;
-            font-size: 16px;
-            color: #f09433;
-            margin-bottom: 6px;
-        }
-
-        .account-card .detail { font-size: 13px; color: #888; padding: 2px 0; }
-        .account-card .detail span { color: #ccc; font-family: monospace; }
-        .account-badge {
-            display: inline-block;
-            padding: 3px 10px;
-            background: rgba(46, 213, 115, .15);
-            color: #2ed573;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
-            margin-top: 8px;
-        }
-
-        .boost-options { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-
-        .boost-option {
-            flex: 1;
-            min-width: 120px;
-            padding: 16px;
-            background: #0d0d1a;
-            border: 2px solid #262640;
-            border-radius: 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all .3s;
-        }
-
-        .boost-option:hover { border-color: #555; }
-        .boost-option.active { border-color: #bc1888; background: rgba(188, 24, 136, .1); }
-        .boost-option .emoji { font-size: 28px; display: block; margin-bottom: 6px; }
-        .boost-option .label { font-size: 13px; color: #aaa; font-weight: 600; }
-        .boost-option.active .label { color: #fff; }
-
-        .stat-bar {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
-        .stat-box {
-            flex: 1;
-            min-width: 150px;
-            background: #141422;
-            border: 1px solid #262640;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .stat-box .num { font-size: 32px; font-weight: 800; color: #f09433; }
-        .stat-box .lbl { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
-
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: #0d0d1a;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 12px;
-            display: none;
-        }
-
-        .progress-bar.show { display: block; }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #f09433, #bc1888);
-            width: 0%;
-            transition: width .3s;
-            border-radius: 10px;
-        }
-
-        .checkbox-group { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px; }
-        .checkbox-item { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-        .checkbox-item input { width: 18px; height: 18px; accent-color: #bc1888; }
-        .checkbox-item label { cursor: pointer; font-size: 14px; color: #ccc; }
-
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #1e1e35;
-            border: 1px solid #bc1888;
-            border-radius: 12px;
-            padding: 16px 24px;
-            color: #fff;
-            font-size: 14px;
-            transform: translateX(400px);
-            transition: transform .3s;
-            z-index: 200;
-        }
-
-        .toast.show { transform: translateX(0); }
-        .toast.success { border-color: #2ed573; }
-        .toast.error { border-color: #ff4757; }
-
-        .section-divider { height: 1px; background: #262640; margin: 30px 0; }
-
-        .copy-btn {
-            background: none;
-            border: none;
-            color: #666;
-            cursor: pointer;
-            font-size: 14px;
-            transition: color .2s;
-        }
-        .copy-btn:hover { color: #bc1888; }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0d0d1a; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        body { font-family: 'Segoe UI', sans-serif; background: #121212; color: #e0e0e0; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #1e1e1e; padding: 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h1, h2 { color: #fff; margin-top: 0; }
+        .tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid #333; }
+        .tab { padding: 10px 20px; cursor: pointer; color: #aaa; border-bottom: 2px solid transparent; }
+        .tab.active { color: #fff; border-bottom: 2px solid #c13584; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        input, select, button { width: 100%; padding: 10px; margin: 5px 0 15px; background: #2c2c2c; border: 1px solid #333; color: #fff; border-radius: 4px; box-sizing: border-box; }
+        button { background: #c13584; border: none; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+        button:hover { background: #a32b6b; }
+        button:disabled { background: #555; cursor: not-allowed; }
+        .log-area { background: #000; color: #0f0; padding: 10px; border-radius: 4px; height: 200px; overflow-y: scroll; font-family: monospace; font-size: 12px; margin-top: 10px; border: 1px solid #333; }
+        .account-list { list-style: none; padding: 0; }
+        .account-item { background: #2c2c2c; padding: 10px; margin-bottom: 5px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #555; }
+        .account-item.active { border-left-color: #4caf50; }
+        .account-item.banned { border-left-color: #f44336; }
+        .status-badge { font-size: 12px; padding: 2px 6px; border-radius: 3px; background: #444; }
     </style>
 </head>
 <body>
 
-<div class="header">
-    <div class="logo">zehuy<span>.bid</span></div>
-    <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('generator')">🔨 Generátor</button>
-        <button class="tab-btn" onclick="switchTab('boost')">🚀 Booster</button>
-        <button class="tab-btn" onclick="switchTab('accounts')">👥 Fiókok</button>
-    </div>
-</div>
-
 <div class="container">
-
-    <!-- ===== GENERÁTOR ===== -->
-    <div class="section active" id="section-generator">
-        <div class="stat-bar">
-            <div class="stat-box">
-                <div class="num" id="stat-total">0</div>
-                <div class="lbl">Generált fiók</div>
-            </div>
-            <div class="stat-box">
-                <div class="num" id="stat-available">0</div>
-                <div class="lbl">Elérhető fiók</div>
-            </div>
-            <div class="stat-box">
-                <div class="num" id="stat-used">0</div>
-                <div class="lbl">Felhasznált</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2><span class="icon">🔨</span> Instagram Fiók Generátor</h2>
-            <div class="form-group">
-                <label>Email cím</label>
-                <input type="email" id="gen-email" placeholder="pl: user12345678@zehuy.bid" oninput="validateEmail()">
-                <div class="input-hint">Csak <strong>@zehuy.bid</strong> végződésű email fogadható el</div>
-                <div class="input-error" id="email-error">❌ Az emailnek @zehuy.bid végződésűnek kell lennie!</div>
-            </div>
-            <div class="form-group">
-                <label>Darabszám</label>
-                <input type="number" id="gen-count" value="1" min="1" max="50">
-            </div>
-            <button class="btn-primary" id="gen-btn" onclick="generateAccounts()">Fiók Generálása</button>
-
-            <div class="generated-result" id="gen-result">
-                <div class="result-row">
-                    <span class="result-label">Felhasználónév</span>
-                    <span class="result-value" id="res-username">—</span>
-                    <button class="copy-btn" onclick="copyVal('res-username')">📋</button>
-                </div>
-                <div class="result-row">
-                    <span class="result-label">Jelszó</span>
-                    <span class="result-value" id="res-password">—</span>
-                    <button class="copy-btn" onclick="copyVal('res-password')">📋</button>
-                </div>
-                <div class="result-row">
-                    <span class="result-label">Születési dátum (18+)</span>
-                    <span class="result-value" id="res-birthday">—</span>
-                </div>
-                <div class="result-row">
-                    <span class="result-label">Instagram kód</span>
-                    <span class="result-value code" id="res-code">—</span>
-                </div>
-                <div class="status-log" id="gen-log"></div>
-            </div>
-        </div>
+    <h1>Zehuy.bid Automata</h1>
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('generator')">Generátor</div>
+        <div class="tab" onclick="switchTab('booster')">Booster</div>
+        <div class="tab" onclick="switchTab('accounts')">Fiókok</div>
     </div>
 
-    <!-- ===== BOOSTER ===== -->
-    <div class="section" id="section-boost">
-        <div class="card">
-            <h2><span class="icon">🚀</span> Instagram Booster</h2>
-
-            <div class="form-group">
-                <label>URL típusa</label>
-                <div class="checkbox-group">
-                    <div class="checkbox-item">
-                        <input type="radio" id="type-profile" name="urltype" checked onchange="toggleBoostType()">
-                        <label for="type-profile">👤 Profil (követők)</label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input type="radio" id="type-post" name="urltype" onchange="toggleBoostType()">
-                        <label for="type-post">📸 Post (like/view/comment)</label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label id="url-label">Profil URL</label>
-                <input type="text" id="boost-url" placeholder="https://instagram.com/felhasznalonev">
-            </div>
-
-            <!-- Profile boost -->
-            <div id="boost-profile-options">
-                <div class="form-group">
-                    <label>Követők száma (max: <span id="max-followers">0</span>)</label>
-                    <input type="number" id="boost-followers" min="1" value="1" oninput="clampFollowers()">
-                </div>
-            </div>
-
-            <!-- Post boost -->
-            <div id="boost-post-options" style="display:none;">
-                <label style="display:block;font-size:13px;color:#999;margin-bottom:10px;font-weight:600;text-transform:uppercase;">Mit szeretnél?</label>
-                <div class="boost-options">
-                    <div class="boost-option" data-type="like" onclick="selectBoost(this)">
-                        <span class="emoji">❤️</span>
-                        <span class="label">Like</span>
-                    </div>
-                    <div class="boost-option" data-type="view" onclick="selectBoost(this)">
-                        <span class="emoji">👁️</span>
-                        <span class="label">View</span>
-                    </div>
-                    <div class="boost-option" data-type="comment" onclick="selectBoost(this)">
-                        <span class="emoji">💬</span>
-                        <span class="label">Comment</span>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Mennyiség (max: <span id="max-post">0</span>)</label>
-                    <input type="number" id="boost-amount" min="1" value="1" oninput="clampPost()">
-                </div>
-            </div>
-
-            <button class="btn-primary" onclick="startBoost()">Indítás</button>
-
-            <div class="progress-bar" id="boost-progress">
-                <div class="progress-fill" id="boost-progress-fill"></div>
-            </div>
-            <div class="status-log" id="boost-log" style="display:none;"></div>
-        </div>
+    <!-- GENERATOR TAB -->
+    <div id="generator" class="tab-content active">
+        <h2>Új Fiók Létrehozása</h2>
+        <label>Email cím (@zehuy.bid):</label>
+        <input type="text" id="regEmail" placeholder="felhasznalo@zehuy.bid">
+        
+        <label>Teljes Név:</label>
+        <input type="text" id="regFullName" placeholder="Kovács János">
+        
+        <label>Felhasználónév:</label>
+        <input type="text" id="regUsername" placeholder="janos_kovacs123">
+        
+        <label>Jelszó:</label>
+        <input type="text" id="regPassword" placeholder="ErosJelszo123!">
+        
+        <button id="btnCreate" onclick="startAccountCreation()">Fiók Generálása</button>
+        
+        <div id="genLog" class="log-area">Várakozás...</div>
     </div>
 
-    <!-- ===== FIÓKOK ===== -->
-    <div class="section" id="section-accounts">
-        <div class="card">
-            <h2><span class="icon">👥</span> Generált Fiókok</h2>
-            <button class="btn-secondary" onclick="clearAccounts()" style="margin-bottom:16px;">🗑️ Összes törlése</button>
-            <div class="accounts-list" id="accounts-list"></div>
-        </div>
+    <!-- BOOSTER TAB -->
+    <div id="booster" class="tab-content">
+        <h2>Quiz Automata</h2>
+        <p>Állítsd be a cél fiókot és az indításhoz szükséges paramétereket.</p>
+        
+        <label>Cél Felhasználónév:</label>
+        <input type="text" id="targetUser" placeholder="celpont_insta">
+        
+        <label>Akció típusa:</label>
+        <select id="actionType">
+            <option value="follow">Követés</option>
+            <option value="like">Like-olás</option>
+            <option value="comment">Kommentelés</option>
+        </select>
+        
+        <label>Fiók választás (ID alapján):</label>
+        <input type="text" id="sourceAccountId" placeholder="12345 (Fiókok fülön látható)">
+        
+        <button onclick="startAutomation()">Automata Indítása</button>
+        
+        <div id="boostLog" class="log-area">Készenlétben...</div>
     </div>
 
+    <!-- ACCOUNTS TAB -->
+    <div id="accounts" class="tab-content">
+        <h2>Fiókok Állapota</h2>
+        <button onclick="renderAccounts()">Lista Frissítése</button>
+        <ul id="accountList" class="account-list"></ul>
+    </div>
 </div>
-
-<div class="toast" id="toast"></div>
 
 <script>
-    const WORKER_URL = 'https://zehuy-code-api.nemetimilan139.workers.dev';
-    const EMAIL_DOMAIN = '@zehuy.bid';
-    const STORAGE_KEY = 'zehuy_accounts';
+    // --- KONFIGURÁCIÓ ---
+    const WORKER_URL = 'https://zehuy-code-api.workers.dev';
+    const BACKEND_URL = 'http://localhost:8000'; // Python backend címe
 
-    let accounts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    let selectedBoostType = null;
+    // --- ÁLLAPOTKEZELÉS ---
+    let accounts = JSON.parse(localStorage.getItem('zehuy_accounts')) || [];
 
-    // ===== NAVIGÁCIÓ =====
-    function switchTab(tab) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        event.target.classList.add('active');
-        document.getElementById('section-' + tab).classList.add('active');
-        if (tab === 'accounts') renderAccounts();
-        updateStats();
+    function saveAccounts() {
+        localStorage.setItem('zehuy_accounts', JSON.stringify(accounts));
+        renderAccounts();
     }
 
-    // ===== EMAIL VALIDÁLÁS =====
-    function validateEmail() {
-        const email = document.getElementById('gen-email').value.trim();
-        const err = document.getElementById('email-error');
-        if (email.length > 0 && !email.endsWith(EMAIL_DOMAIN)) {
-            err.style.display = 'block';
-            return false;
-        }
-        err.style.display = 'none';
-        return email.endsWith(EMAIL_DOMAIN);
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelector(`.tab[onclick="switchTab('${tabId}')"]`).classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+        if(tabId === 'accounts') renderAccounts();
     }
 
-    // ===== RANDOM GENERÁTOROK =====
-    function randomString(len) {
-        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789._';
-        let r = '';
-        for (let i = 0; i < len; i++) r += chars[Math.floor(Math.random() * chars.length)];
-        return r;
+    function log(elemId, msg) {
+        const el = document.getElementById(elemId);
+        const time = new Date().toLocaleTimeString();
+        el.innerHTML += `[${time}] ${msg}<br>`;
+        el.scrollTop = el.scrollHeight;
     }
 
-    function randomPassword() {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%';
-        let r = '';
-        for (let i = 0; i < 14; i++) r += chars[Math.floor(Math.random() * chars.length)];
-        return r;
-    }
+    // --- FUNKCIÓK ---
 
-    function randomBirthday() {
-        const now = new Date();
-        const minAge = 18, maxAge = 40;
-        const age = minAge + Math.floor(Math.random() * (maxAge - minAge));
-        const year = now.getFullYear() - age;
-        const month = 1 + Math.floor(Math.random() * 12);
-        const day = 1 + Math.floor(Math.random() * 28);
-        return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-    }
+    // 1. Fiókgenerálás
+    async function startAccountCreation() {
+        const email = document.getElementById('regEmail').value.trim();
+        const fullName = document.getElementById('regFullName').value.trim();
+        const username = document.getElementById('regUsername').value.trim();
+        const password = document.getElementById('regPassword').value.trim();
 
-    // ===== KÓD LEKÉRÉSE A WORKERTŐL =====
-    // A worker az email helyi részét (alias) várja: 8-24 kisbetű/szám
-    function emailToAlias(email) {
-        return email.split('@')[0].toLowerCase();
-    }
-
-    function isValidAlias(alias) {
-        return /^[a-z0-9]{8,24}$/.test(alias);
-    }
-
-    async function getCodeFromWorker(email) {
-        try {
-            const alias = emailToAlias(email);
-            if (!isValidAlias(alias)) throw new Error('Az email név 8-24 karakter lehet, csak kisbetű és szám');
-            const res = await fetch(`${WORKER_URL}/api/code?alias=${encodeURIComponent(alias)}`);
-            if (!res.ok) throw new Error('Worker hiba: ' + res.status);
-            const data = await res.json();
-            return data.code || null;
-        } catch (e) {
-            console.error(e);
-            return null;
-        }
-    }
-
-    // Várakozás a kódra: 3 mp-enként kérdezi a workert, max. 2 percig
-    async function waitForCode(email, log) {
-        const deadline = Date.now() + 120000;
-        let first = true;
-        while (Date.now() < deadline) {
-            const code = await getCodeFromWorker(email);
-            if (code) return code;
-            if (first) { logMsg(log, 'Várakozás a kódra (küldd el az Instagram kódot erre az emailre)...', 'info'); first = false; }
-            await sleep(3000);
-        }
-        return null;
-    }
-
-    // ===== FÓK GENERÁLÁS =====
-    async function generateAccounts() {
-        const emailInput = document.getElementById('gen-email');
-        const email = emailInput.value.trim();
-        const count = parseInt(document.getElementById('gen-count').value) || 1;
-        const btn = document.getElementById('gen-btn');
-        const result = document.getElementById('gen-result');
-        const log = document.getElementById('gen-log');
-
-                if (!validateEmail() || email === '') {
-            showToast('Csak @zehuy.bid email fogadható el! ❌', 'error');
+        if (!email.endsWith('@zehuy.bid')) {
+            log('genLog', '❌ Hiba: Csak @zehuy.bid email cím engedélyezett!');
             return;
         }
 
-        btn.disabled = true;
-        btn.textContent = 'Generálás...';
-        result.classList.add('show');
-        log.innerHTML = '';
+        const newId = Date.now();
+        const newAccount = {
+            id: newId,
+            email: email,
+            username: username,
+            password: password,
+            fullName: fullName,
+            status: 'pending', // pending, waiting_for_code, active, banned
+            proxy
+                    };
 
-        logMsg(log, 'Kapcsolódás a zehuy-code-api workerhez...', 'info');
+        accounts.push(newAccount);
+        saveAccounts();
+        log('genLog', `📝 Új fiók rögzítve: ${username} (${email}) - Kódra vár...`);
+        
+        // Indítsuk el a kód ellenőrzést
+        pollForCode(newId);
+    }
 
-        try {
-            // Kód lekérése a Cloudflare workertől
-            const code = await waitForCode(email, log);
-            if (!code) {
-                logMsg(log, 'Nem érkezett kód 2 percen belül!', 'error');
-                btn.disabled = false;
-                btn.textContent = 'Fiók Generálása';
-                return;
+    // 2. Kód lekérdezése a Workertől
+    async function pollForCode(accountId) {
+        const account = accounts.find(a => a.id === accountId);
+        if (!account) return;
+
+        const maxAttempts = 6; // 2 perc (6 x 20 mp)
+        let attempts = 0;
+
+        account.status = 'waiting_for_code';
+        saveAccounts();
+
+        const checkInterval = setInterval(async () => {
+            attempts++;
+            try {
+                // Meghívjuk a Workert: https://zehuy-code-api.workers.dev/code?email=...
+                const response = await fetch(`${WORKER_URL}/code?email=${encodeURIComponent(account.email)}`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.code) {
+                        clearInterval(checkInterval);
+                        log('genLog', `✅ Kód megérkezett: ${data.code}`);
+                        await verifyAndCreateAccount(account, data.code);
+                    } else {
+                        log('genLog', `⏳ Nincs még kód... (${attempts}/${maxAttempts})`);
+                    }
+                } else {
+                    throw new Error(`Worker hiba: ${response.status}`);
+                }
+            } catch (err) {
+                log('genLog', `⚠️ Hiba a kód lekérésekor: ${err.message}`);
             }
-            logMsg(log, 'Kód megérkezett a workertől: ' + code, 'success');
 
-            // Itt jönne az igazi Instagram regisztrációs API hívás
-            // Ez egy demo/szimuláció – a saját backendeden kösd össze
-            for (let i = 0; i < count; i++) {
-                logMsg(log, `Fiók ${i + 1}/${count} generálása...`, 'info');
-                await sleep(600);
-
-                const username = randomString(10);
-                const password = randomPassword();
-                const birthday = randomBirthday();
-
-                const acc = {
-                    username: username,
-                    password: password,
-                    email: email,
-                    birthday: birthday,
-                    code: code,
-                    created: new Date().toISOString(),
-                    used: false
-                };
-
-                accounts.push(acc);
+            if (attempts >= maxAttempts) {
+                clearInterval(checkInterval);
+                log('genLog', `❌ Időtúllépés. Nem érkezett meg a kód 2 percen belül.`);
+                account.status = 'banned'; // Vagy "error" státusz
                 saveAccounts();
-
-                logMsg(log, `✔ Kész: ${username}`, 'success');
-
-                // Az utolsó fiókot mutatjuk a result panelben
-                document.getElementById('res-username').textContent = username;
-                document.getElementById('res-password').textContent = password;
-                document.getElementById('res-birthday').textContent = birthday;
-                document.getElementById('res-code').textContent = code;
             }
+        }, 20000); // 20 másodpercenként
+    }
 
-            logMsg(log, '✅ Minden fiók sikeresen legenerálva!', 'success');
-            showToast(count + ' fiók generálva! 🎉', 'success');
-            updateStats();
+    // 3. Fiók aktiválása a Backend segítségével
+    async function verifyAndCreateAccount(account, code) {
+        log('genLog', `🔄 Aktiválás folyamatban...`);
+        
+        try {
+            const response = await fetch(`${BACKEND_URL}/api/register_and_follow`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: account.username,
+                    password: account.password,
+                    email: account.email,
+                    code: code,
+                    action: 'register_only' // Csak regisztráció most
+                })
+            });
 
-        } catch (e) {
-            logMsg(log, 'Hiba: ' + e.message, 'error');
-            showToast('Hiba történt: ' + e.message, 'error');
+            const result = await response.json();
+
+            if (result.success) {
+                account.status = 'active';
+                log('genLog', `🎉 SIKERES REGISZTRÁCIÓ: ${account.username}`);
+                // Mentsük el a session_id-t vagy cookie-t, ha a backend visszaadja
+                if (result.session_id) account.session_id = result.session_id;
+            } else {
+                account.status = 'banned';
+                log('genLog', `❌ HIBA: ${result.message}`);
+            }
+        } catch (err) {
+            account.status = 'banned';
+            log('genLog', `❌ Kapcsolati hiba a backenddel: ${err.message}`);
         }
-
-        btn.disabled = false;
-        btn.textContent = 'Fiók Generálása';
+        
+        saveAccounts();
     }
 
-    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+    // 4. Automata indítása (Follow/Like/Comment)
+    async function startAutomation() {
+        const targetUser = document.getElementById('targetUser').value.trim();
+        const actionType = document.getElementById('actionType').value;
+        const sourceId = parseInt(document.getElementById('sourceAccountId').value);
 
-    function logMsg(log, text, cls) {
-        const d = document.createElement('div');
-        d.className = cls;
-        d.textContent = '> ' + text;
-        log.appendChild(d);
-        log.scrollTop = log.scrollHeight;
-    }
+        const account = accounts.find(a => a.id === sourceId);
 
-    // ===== BOOSTER =====
-    function toggleBoostType() {
-        const isProfile = document.getElementById('type-profile').checked;
-        document.getElementById('boost-profile-options').style.display = isProfile ? 'block' : 'none';
-        document.getElementById('boost-post-options').style.display = isProfile ? 'none' : 'block';
-        document.getElementById('url-label').textContent = isProfile ? 'Profil URL' : 'Post URL';
-        document.getElementById('boost-url').placeholder = isProfile
-            ? 'https://instagram.com/felhasznalonev'
-            : 'https://instagram.com/p/POST_ID';
-    }
-
-    function selectBoost(el) {
-        document.querySelectorAll('.boost-option').forEach(o => o.classList.remove('active'));
-        el.classList.add('active');
-        selectedBoostType = el.dataset.type;
-    }
-
-    function availableAccounts() {
-        return accounts.filter(a => !a.used).length;
-    }
-
-    function clampFollowers() {
-        const input = document.getElementById('boost-followers');
-        const max = availableAccounts();
-        document.getElementById('max-followers').textContent = max;
-        if (parseInt(input.value) > max) input.value = max;
-        if (parseInt(input.value) < 1) input.value = 1;
-    }
-
-    function clampPost() {
-        const input = document.getElementById('boost-amount');
-        const max = availableAccounts();
-        document.getElementById('max-post').textContent = max;
-        if (parseInt(input.value) > max) input.value = max;
-        if (parseInt(input.value) < 1) input.value = 1;
-    }
-
-    const randomWords = ['nagyszerű', 'fantasztikus', 'imádom', 'király', 'őrület', 'top', 'lenyűgöző', 'wow', 'epik', 'géniusz', 'tökéletes', 'brutális', 'klassz', 'ütközik', 'mega'];
-
-    async function startBoost() {
-        const url = document.getElementById('boost-url').value.trim();
-        const log = document.getElementById('boost-log');
-        const progress = document.getElementById('boost-progress');
-        const fill = document.getElementById('boost-progress-fill');
-
-        if (!url) { showToast('Adj meg egy URL-t! ❌', 'error'); return; }
-
-        const isProfile = document.getElementById('type-profile').checked;
-        let amount, boostType;
-
-        if (isProfile) {
-            amount = parseInt(document.getElementById('boost-followers').value) || 0;
-            boostType = 'follow';
-        } else {
-            if (!selectedBoostType) { showToast('Válassz boost típust! ❌', 'error'); return; }
-            amount = parseInt(document.getElementById('boost-amount').value) || 0;
-            boostType = selectedBoostType;
-        }
-
-        const available = accounts.filter(a => !a.used);
-        if (amount > available.length) {
-            showToast(`Csak ${available.length} elérhető fiók van! ❌`, 'error');
+        if (!account) {
+            log('boostLog', '❌ Hiba: Nincs ilyen ID-jú fiók!');
             return;
         }
-        if (amount < 1) { showToast('Adj meg érvényes mennyiséget!', 'error'); return; }
-
-        log.style.display = 'block';
-        log.innerHTML = '';
-        progress.classList.add('show');
-        logMsg(log, `Boost indítva: ${boostType} x ${amount}`, 'info');
-
-        const used = [];
-
-        for (let i = 0; i < amount; i++) {
-            const acc = available[i];
-            await sleep(500);
-
-            let msg;
-            if (boostType === 'follow') {
-                msg = `${acc.username} követni kezdi: ${url}`;
-            } else if (boostType === 'like') {
-                msg = `${acc.username} likeolta a postot`;
-            } else if (boostType === 'view') {
-                msg = `${acc.username} megnézte a postot`;
-            } else if (boostType === 'comment') {
-                const word = randomWords[Math.floor(Math.random() * randomWords.length)];
-                msg = `${acc.username} kommentelt: "${word}"`;
-            }
-
-            logMsg(log, '✔ ' + msg, 'success');
-            acc.used = true;
-            used.push(acc);
-
-            fill.style.width = ((i + 1) / amount * 100) + '%';
-            saveAccounts();
-            updateStats();
+        if (account.status !== 'active') {
+            log('boostLog', `❌ Hiba: A fiók státusza nem "active" (Jelenlegi: ${account.status})`);
+            return;
         }
 
-        logMsg(log, `✅ Kész! ${amount} fiók felhasználva.`, 'success');
-        showToast(`${amount} ${boostType} elkészült! 🚀`, 'success');
+        log('boostLog', `🚀 ${actionType} indítása: @${account.username} -> @${targetUser}`);
+
+        try {
+            const response = await fetch(`${BACKEND_URL}/api/register_and_follow`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: account.username,
+                    password: account.password,
+                    target_user: targetUser,
+                    action: actionType
+                })
+            });
+
+            const result = await response.json();
+            
+            if (result.success) {
+                log('boostLog', `✅ Siker: ${result.message}`);
+                
+                // Random késleltetés következő parancsnak (ha lenne batch)
+                const delay = Math.floor(Math.random() * 5000) + 5000;
+                log('boostLog', `⏳ Várakozás ${delay/1000} másodpercig...`);
+            } else {
+                log('boostLog', `❌ Hiba: ${result.message}`);
+                if (result.banned) {
+                    account.status = 'banned';
+                    saveAccounts();
+                }
+            }
+        } catch (err) {
+            log('boostLog', `❌ Hiba: ${err.message}`);
+        }
     }
 
-    // ===== FIÓKOK MEGJELENÍTÉSE =====
+    // 5. Lista megjelenítése
     function renderAccounts() {
-        const list = document.getElementById('accounts-list');
+        const list = document.getElementById('accountList');
         list.innerHTML = '';
 
-        if (accounts.length === 0) {
-            list.innerHTML = '<div style="color:#666;padding:20px;text-align:center;">Még nincs generált fiók. 🔨</div>';
-            return;
-        }
+        accounts.forEach(acc => {
+            const li = document.createElement('li');
+            li.className = `account-item ${acc.status}`;
+            
+            let badgeColor = '#555';
+            if (acc.status === 'active') badgeColor = '#4caf50';
+            if (acc.status === 'banned') badgeColor = '#f44336';
 
-        accounts.slice().reverse().forEach(acc => {
-            const div = document.createElement('div');
-            div.className = 'account-card';
-            div.innerHTML = `
-                <div class="username">@${acc.username}</div>
-                <div class="detail">Jelszó: <span>${acc.password}</span></div>
-                <div class="detail">Email: <span>${acc.email}</span></div>
-                <div class="detail">Született: <span>${acc.birthday}</span></div>
-                <div class="account-badge">${acc.used ? '✔ Felhasználva' : '● Elérhető'}</div>
+            li.innerHTML = `
+                <div>
+                    <strong>${acc.username}</strong> <span style="color:#aaa; font-size:12px;">(${acc.email})</span><br>
+                    <small ID: <span style="font-family:monospace">${acc.id}</span></small>
+                </div>
+                <div class="status-badge" style="background:${badgeColor}">${acc.status.toUpperCase()}</div>
             `;
-            list.appendChild(div);
+            list.appendChild(li);
         });
     }
 
-    function clearAccounts() {
-        if (!confirm('Biztosan törlöd az összes fiókot?')) return;
-        accounts = [];
-        saveAccounts();
-        renderAccounts();
-        updateStats();
-        showToast('Fiókok törölve. 🗑️', 'success');
-    }
-
-    // ===== SEGÉD =====
-    function saveAccounts() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
-    }
-
-    function updateStats() {
-        document.getElementById('stat-total').textContent = accounts.length;
-        document.getElementById('stat-available').textContent = availableAccounts();
-        document.getElementById('stat-used').textContent = accounts.filter(a => a.used).length;
-        clampFollowers();
-        clampPost();
-    }
-
-    function copyVal(id) {
-        const text = document.getElementById(id).textContent;
-        navigator.clipboard.writeText(text);
-        showToast('Kimásolva: ' + text, 'success');
-    }
-
-    function showToast(msg, type) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.className = 'toast show ' + type;
-        setTimeout(() => t.classList.remove('show'), 3000);
-    }
-
     // Init
-    updateStats();
-    document.getElementById('boost-followers').value = 1;
-    document.getElementById('boost-amount').value = 1;
+    renderAccounts();
 </script>
+
 </body>
 </html>

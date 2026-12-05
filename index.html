@@ -351,7 +351,7 @@
             <h2><span class="icon">🔨</span> Instagram Fiók Generátor</h2>
             <div class="form-group">
                 <label>Email cím</label>
-                <input type="email" id="gen-email" placeholder="pl: user123@zehuy.bid" oninput="validateEmail()">
+                <input type="email" id="gen-email" placeholder="pl: user12345678@zehuy.bid" oninput="validateEmail()">
                 <div class="input-hint">Csak <strong>@zehuy.bid</strong> végződésű email fogadható el</div>
                 <div class="input-error" id="email-error">❌ Az emailnek @zehuy.bid végződésűnek kell lennie!</div>
             </div>
@@ -518,12 +518,23 @@
     }
 
     // ===== KÓD LEKÉRÉSE A WORKERTŐL =====
+    // A worker az email helyi részét (alias) várja: 8-24 kisbetű/szám
+    function emailToAlias(email) {
+        return email.split('@')[0].toLowerCase();
+    }
+
+    function isValidAlias(alias) {
+        return /^[a-z0-9]{8,24}$/.test(alias);
+    }
+
     async function getCodeFromWorker(email) {
         try {
-            const res = await fetch(`${WORKER_URL}/code?email=${encodeURIComponent(email)}`);
+            const alias = emailToAlias(email);
+            if (!isValidAlias(alias)) throw new Error('Az email név 8-24 karakter lehet, csak kisbetű és szám');
+            const res = await fetch(`${WORKER_URL}/api/code?alias=${encodeURIComponent(alias)}`);
             if (!res.ok) throw new Error('Worker hiba: ' + res.status);
             const data = await res.json();
-            return data.code || data.verification_code || data.code;
+            return data.code || null;
         } catch (e) {
             console.error(e);
             return null;

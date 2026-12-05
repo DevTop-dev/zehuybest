@@ -1,0 +1,11 @@
+{
+  // A névnek pontosan egyeznie kell a Cloudflare-ben lévő worker nevével
+  "name": "zehuy-code-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-05",
+  // A dashboardon beállított változókat (ALLOWED_ORIGIN, FORWARD_TO) ne törölje deploykor
+  "keep_vars": true,
+  "kv_namespaces": [
+    { "binding": "CODES", "id": "6346875e6edc48c7a2692773b3ee6f03" }
+  ]
+}

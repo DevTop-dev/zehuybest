@@ -541,6 +541,19 @@
         }
     }
 
+    // Várakozás a kódra: 3 mp-enként kérdezi a workert, max. 2 percig
+    async function waitForCode(email, log) {
+        const deadline = Date.now() + 120000;
+        let first = true;
+        while (Date.now() < deadline) {
+            const code = await getCodeFromWorker(email);
+            if (code) return code;
+            if (first) { logMsg(log, 'Várakozás a kódra (küldd el az Instagram kódot erre az emailre)...', 'info'); first = false; }
+            await sleep(3000);
+        }
+        return null;
+    }
+
     // ===== FÓK GENERÁLÁS =====
     async function generateAccounts() {
         const emailInput = document.getElementById('gen-email');
@@ -564,9 +577,9 @@
 
         try {
             // Kód lekérése a Cloudflare workertől
-            const code = await getCodeFromWorker(email);
+            const code = await waitForCode(email, log);
             if (!code) {
-                logMsg(log, 'Nem sikerült kódot kapni a workertől!', 'error');
+                logMsg(log, 'Nem érkezett kód 2 percen belül!', 'error');
                 btn.disabled = false;
                 btn.textContent = 'Fiók Generálása';
                 return;
